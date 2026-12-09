@@ -5,7 +5,7 @@ export const manifest = setupManifest({
   id: 'nsite-gateway',
   title: 'nsite Gateway',
   license: 'MIT',
-  packageRepo: 'https://github.com/alru78/nsite-gateway-startos',
+  packageRepo: 'https://github.com/alru78/nsite-gateway',
   upstreamRepo: 'https://github.com/hzrd149/nsite-gateway',
   marketingUrl: 'https://github.com/hzrd149/nsite-gateway',
   donationUrl: null,

@@ -1,3 +1,44 @@
-# nsite-gateway for StartOS
+# nsite Gateway for StartOS
 
-StartOS package of [nsite-gateway](https://github.com/hzrd149/nsite-gateway) (MIT). See instructions.md.
+StartOS package of [nsite-gateway](https://github.com/hzrd149/nsite-gateway) by hzrd149 (MIT).
+
+An **nsite** is a static website whose file list is a signed Nostr event (kind 15128 / 35128) and whose files live on Blossom servers. This gateway turns nsites into normal HTTPS websites: it finds the site manifest on Nostr relays, fetches the files from Blossom, verifies every file against the signed manifest and caches it on disk.
+
+## What the package does
+
+- Runs nsite-gateway **3.9.0** (built from the tagged upstream release) as one service with one web interface (**Gateway**, port 3000).
+- **Actions → Gateway Settings**: relays, lookup relays, Blossom servers (put your own first) and the optional gateway domain.
+- Backups contain the settings only; the blob/event cache is rebuilt automatically.
+
+## Serving a site under your own domain
+
+nsite-gateway resolves a custom domain through its CNAME record: the CNAME target must start with the publisher's `npub`.
+
+Example for `site.example.com`, published by `npub1…` (gateway domain `gw.example.com`):
+
+1. In StartOS, add `site.example.com` as a public domain on the **Gateway** interface (for example through StartTunnel). StartOS issues the Let's Encrypt certificate.
+2. In DNS (no proxy):
+   - `site.example.com` **CNAME** `npub1….gw.example.com`
+   - `npub1….gw.example.com` **A**/**AAAA** → the same public address as your StartOS domains
+
+No wildcard record is needed: every site gets its own domain on the interface.
+
+Note: if the CNAME is behind a DNS proxy (for example Cloudflare's orange cloud), the CNAME is hidden and the gateway answers "Invalid address". Negative DNS answers can stay cached for up to ~30 minutes after fixing it.
+
+## Status
+
+Verified so far:
+
+- x86_64 package built with start-sdk 5.0.0 and start-cli 3.0.0
+- installed on StartOS 0.4.3 (x86_64), serving an nsite under a custom domain via StartTunnel, files fetched from a self-hosted Blossom server
+
+Not yet tested: the aarch64 build, backup/restore, updates between package versions.
+
+## Build
+
+```sh
+npm install
+make x86   # or: make arm, make (both)
+```
+
+The resulting `nsite-gateway_<arch>.s9pk` can be sideloaded in StartOS (System → Sideload), or with `start-cli package install --sideload <file>` on the server.
