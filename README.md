@@ -10,6 +10,26 @@ An **nsite** is a static website whose file list is a signed Nostr event (kind 1
 - **Actions → Gateway Settings**: relays, lookup relays, Blossom servers (put your own first) and the optional gateway domain.
 - Backups contain the settings only; the blob/event cache is rebuilt automatically.
 
+
+## Publishing a site
+
+The gateway only *serves* nsites. Publishing (uploading the files and signing the site manifest) happens outside StartOS with a command-line tool. There is no web UI for it yet.
+
+1. Create a Nostr key for the site (or use your own) and keep the secret key safe.
+2. If your Blossom server only accepts whitelisted uploaders (e.g. route96), add the site's public key there first.
+3. Publish a folder with [nsyte](https://github.com/sandwichfarm/nsyte):
+
+   ```sh
+   nsyte deploy ./site --sec <nsec or hex> \
+     -s https://blossom.example.com,https://blossom.primal.net \
+     -r wss://nos.lol,wss://relay.primal.net
+   ```
+
+   nsyte uploads every file to the Blossom servers and publishes the signed manifest to the relays. The manifest lists those servers and relays publicly.
+4. The site is then reachable as `<npub>.<gateway domain>` and, with the DNS setup below, under your own domain.
+
+Alternatives: [nsite-cli](https://www.npmjs.com/package/nsite-cli), or [nsite-action](https://github.com/sandwichfarm/nsite-action) to publish from a GitHub repository on every push.
+
 ## Serving a site under your own domain
 
 nsite-gateway resolves a custom domain through its CNAME record: the CNAME target must start with the publisher's `npub`.
