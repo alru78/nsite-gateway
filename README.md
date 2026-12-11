@@ -1,5 +1,7 @@
 # nsite Gateway for StartOS
 
+<a href="https://registry.ruxit.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/badges/start9-badge-dark.svg"><img src="docs/badges/start9-badge-light.svg" alt="Available on Start9" height="64"></picture></a>
+
 StartOS package of [nsite-gateway](https://github.com/hzrd149/nsite-gateway) by hzrd149 (MIT).
 
 An **nsite** is a static website whose file list is a signed Nostr event (kind 15128 / 35128) and whose files live on Blossom servers. This gateway turns nsites into normal HTTPS websites: it finds the site manifest on Nostr relays, fetches the files from Blossom, verifies every file against the signed manifest and caches it on disk.
