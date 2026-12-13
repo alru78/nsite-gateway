@@ -47,6 +47,15 @@ No wildcard record is needed: every site gets its own domain on the interface.
 
 Note: if the CNAME is behind a DNS proxy (for example Cloudflare's orange cloud), the CNAME is hidden and the gateway answers "Invalid address". Negative DNS answers can stay cached for up to ~30 minutes after fixing it.
 
+## Signing keys
+
+Releases of this package are built and published by alru. Before installing or sideloading, you can check that a package really comes from me by comparing these keys with what StartOS shows ("Signed by …") and with my registry:
+
+- Package signing key ("ruxal dev"): `MCowBQYDK2VwAyEACZyk904M4JBxEoxrntL0ILlHg7kGpiLaqlLAmynjQtw=`
+- Registry identity / publisher ("alruy 3.0"): `MCowBQYDK2VwAyEAQv8QqVtwaRg36J++2kXy2+FAk9t+Ghphce8oVmYMpGM=`
+
+The registry at https://registry.ruxit.tech lists the same signer (`start-cli -r https://registry.ruxit.tech registry admin signer list`). The keys are also published on my Nostr profile (alru@ruxit.tech). If any of these places shows a different key, don't install the package and let me know.
+
 ## Status
 
 Verified so far:
