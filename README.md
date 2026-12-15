@@ -24,7 +24,7 @@ The gateway only *serves* nsites. Publishing (uploading the files and signing th
    ```sh
    nsyte deploy ./site --sec <nsec or hex> \
      -s https://blossom.example.com,https://blossom.primal.net \
-     -r wss://nos.lol,wss://relay.primal.net
+     -r wss://relay.btcforplebs.com,wss://relay.primal.net
    ```
 
    nsyte uploads every file to the Blossom servers and publishes the signed manifest to the relays. The manifest lists those servers and relays publicly.

@@ -6,7 +6,7 @@ export const DATA_DIR = '/app/data'
 export const DEFAULT_RELAYS = [
   'wss://relay.damus.io',
   'wss://relay.primal.net',
-  'wss://nos.lol',
+  'wss://relay.btcforplebs.com',
 ]
 export const DEFAULT_LOOKUP_RELAYS = [
   'wss://user.kindpag.es',
