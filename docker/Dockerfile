@@ -1,6 +1,6 @@
 # nsite-gateway (https://github.com/hzrd149/nsite-gateway), built from the tagged upstream release.
-FROM denoland/deno:2.9.8
-ARG NSITE_GATEWAY_VERSION=v3.9.0
+FROM denoland/deno:2.9.9
+ARG NSITE_GATEWAY_VERSION=v3.9.2
 WORKDIR /app
 ADD https://github.com/hzrd149/nsite-gateway/archive/refs/tags/${NSITE_GATEWAY_VERSION}.tar.gz /tmp/src.tgz
 RUN tar xzf /tmp/src.tgz --strip-components=1 -C /app \
